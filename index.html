@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery App | Cliente</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .cart-badge { position: absolute; top: -5px; right: -5px; background: #ff4757; color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px; }
+        .menu-card:active { transform: scale(0.95); transition: 0.2s; }
+    </style>
+</head>
+<body class="bg-gray-50 pb-24">
+
+    <header class="bg-white p-4 shadow-sm sticky top-0 z-50">
+        <div class="flex justify-between items-center max-w-md mx-auto">
+            <h1 class="text-xl font-bold text-red-500">Antojos <span class="text-gray-800">Express</span></h1>
+            <div class="relative" onclick="abrirCarrito()">
+                <i class="fa-solid fa-cart-shopping text-2xl text-gray-700"></i>
+                <span id="cart-count" class="cart-badge">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto p-4 space-y-4">
+        
+        <div class="bg-gradient-to-r from-red-500 to-orange-400 p-4 rounded-2xl text-white shadow-lg">
+            <p class="text-sm opacity-90">Especial de hoy</p>
+            <h2 class="text-2xl font-bold">Ceviche Power</h2>
+            <button class="mt-2 bg-white text-red-500 px-4 py-1 rounded-full text-sm font-bold">Pedir ahora</button>
+        </div>
+
+        <h3 class="font-bold text-gray-700 mt-6">Nuestro Menú</h3>
+        <div id="menu-container" class="grid grid-cols-1 gap-4">
+            </div>
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around p-4 max-w-md mx-auto">
+        <button class="flex flex-col items-center text-red-500"><i class="fa-solid fa-house"></i><span class="text-xs">Inicio</span></button>
+        <button onclick="verificarControlador()" class="flex flex-col items-center text-gray-400"><i class="fa-solid fa-user-tie"></i><span class="text-xs">Admin</span></button>
+    </nav>
+
+    <div id="modal-carrito" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[60] flex items-end">
+        <div class="bg-white w-full rounded-t-3xl p-6 max-w-md mx-auto">
+            <h2 class="text-xl font-bold mb-4">Tu Pedido</h2>
+            <div id="lista-carrito" class="space-y-2 mb-4 max-h-60 overflow-y-auto"></div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between font-bold text-lg mb-4">
+                    <span>Total:</span>
+                    <span id="total-precio">S/ 0.00</span>
+                </div>
+                <button onclick="enviarPedido()" class="w-full bg-green-500 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> Confirmar por WhatsApp
+                </button>
+                <button onclick="cerrarCarrito()" class="w-full mt-2 text-gray-500 py-2">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

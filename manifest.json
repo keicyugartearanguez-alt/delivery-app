@@ -1,0 +1,18 @@
+{
+  "short_name": "AntojosApp",
+  "name": "Sistema de Pedidos Gourmet",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1046/1046747.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#ff4757",
+  "background_color": "#ffffff",
+  "scope": "/",
+  "description": "Aplicación de reparto de comida para clientes y gestión de pedidos."
+}
